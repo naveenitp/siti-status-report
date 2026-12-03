@@ -1,0 +1,10 @@
+📊 *Siti Cable Status – 03-12-2026*
+Total: 451 (170 Issues | 281 Requests)
+✅ Done: 370 (82%)
+🔧 Dev Pending: 50
+⏳ Client Pending: 5 | CC Pending: 3
+🧪 QA/UAT: 9
+💬 Need discussion: 7
+🔁 Reopened: 4
+
+Dashboard: <add your GitHub Pages link>

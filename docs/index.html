@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status dashboard</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#16202e;--mute:#5d6b7e;--line:#dde3ec;--blue:#1f5fbf;--green:#1e8e5a;--amber:#c77d0a;--red:#c0392b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10151c;--card:#181f29;--ink:#e8edf4;--mute:#97a4b5;--line:#2a3441;--blue:#6ea0f5;--green:#4cc38a;--amber:#e3a93c;--red:#ee7b6e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.3rem;margin:0}
+.sub{color:var(--mute);margin:2px 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
+.kpi b{display:block;font-size:1.8rem;line-height:1.1}
+.kpi span{color:var(--mute);font-size:.85rem}
+h2{font-size:1rem;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+canvas{max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+tfoot td{font-weight:700;border-bottom:0}
+.chg p{margin:4px 0}.chg .mute{color:var(--mute)}
+.wrap{overflow-x:auto}
+</style></head><body><main>
+<h1 id="t"></h1><p class="sub" id="s"></p>
+<div class="kpis" id="k"></div>
+<div class="grid">
+  <div class="card"><h2>Items by status</h2><canvas id="c1" height="260"></canvas></div>
+  <div class="card"><h2>Open vs done over time</h2><canvas id="c2" height="260"></canvas></div>
+</div>
+<div class="grid">
+  <div class="card wrap"><h2>Status table</h2><table id="tb"></table></div>
+  <div class="card chg" id="ch"></div>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const D={"title": "Siti Cable", "date": "03-12-2026", "updated": "03-12-2026 15:08 IST", "total": 451, "done": 370, "open": 81, "issues": 170, "requests": 281, "statuses": ["CC Pending", "Client Pending", "Dev Pending", "Done", "Moved to Live", "Moved to QA", "Moved to UAT", "Need discussion", "QA Done", "QA Pending", "Reopened"], "issue": [0, 1, 6, 160, 1, 0, 2, 0, 0, 0, 0], "request": [3, 4, 44, 210, 2, 1, 2, 7, 1, 3, 4], "trend": [{"date": "2026-12-03", "total": 451, "done": 370, "open": 81}], "changes": {"first_run": true, "new": [], "closed": [], "reopened": []}};
+const $=id=>document.getElementById(id);
+$("t").textContent=D.title+" status dashboard";
+$("s").textContent="Data as of "+D.date+" (updated "+D.updated+")";
+const pct=D.total?Math.round(100*D.done/D.total):0;
+$("k").innerHTML=[["Total",D.total],["Done",D.done+" ("+pct+"%)"],["Open",D.open],["Issues",D.issues],["Requests",D.requests]]
+ .map(([a,b])=>`<div class="card kpi"><b>${b}</b><span>${a}</span></div>`).join("");
+$("tb").innerHTML="<thead><tr><th>Status</th><th>Issue</th><th>Request</th><th>Total</th></tr></thead><tbody>"+
+ D.statuses.map((s,i)=>`<tr><td>${s}</td><td>${D.issue[i]}</td><td>${D.request[i]}</td><td>${D.issue[i]+D.request[i]}</td></tr>`).join("")+
+ `</tbody><tfoot><tr><td>Total</td><td>${D.issues}</td><td>${D.requests}</td><td>${D.total}</td></tr></tfoot>`;
+const c=D.changes, list=a=>a.length?a.join(", "):"none";
+$("ch").innerHTML="<h2>Since yesterday</h2>"+(c.first_run?'<p class="mute">First run, changes will show from tomorrow.</p>':
+ `<p><b>Closed (${c.closed.length}):</b> ${list(c.closed)}</p><p><b>New (${c.new.length}):</b> ${list(c.new)}</p><p><b>Reopened (${c.reopened.length}):</b> ${list(c.reopened)}</p>`);
+const css=getComputedStyle(document.documentElement);
+const col=n=>css.getPropertyValue(n).trim(), ink=col("--ink"), line=col("--line");
+Chart.defaults.color=ink;Chart.defaults.borderColor=line;
+new Chart($("c1"),{type:"bar",data:{labels:D.statuses,datasets:[
+ {label:"Issue",data:D.issue,backgroundColor:col("--blue")},{label:"Request",data:D.request,backgroundColor:col("--amber")}]},
+ options:{indexAxis:"y",scales:{x:{stacked:true},y:{stacked:true}},plugins:{legend:{position:"bottom"}}}});
+new Chart($("c2"),{type:"line",data:{labels:D.trend.map(x=>x.date),datasets:[
+ {label:"Done",data:D.trend.map(x=>x.done),borderColor:col("--green"),tension:.2},
+ {label:"Open",data:D.trend.map(x=>x.open),borderColor:col("--red"),tension:.2}]},
+ options:{plugins:{legend:{position:"bottom"}}}});
+</script></body></html>

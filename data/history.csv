@@ -1,0 +1,12 @@
+date,status,issue,request
+2026-12-03,CC Pending,0,3
+2026-12-03,Client Pending,1,4
+2026-12-03,Dev Pending,6,44
+2026-12-03,Done,160,210
+2026-12-03,Moved to Live,1,2
+2026-12-03,Moved to QA,0,1
+2026-12-03,Moved to UAT,2,2
+2026-12-03,Need discussion,0,7
+2026-12-03,QA Done,0,1
+2026-12-03,QA Pending,0,3
+2026-12-03,Reopened,0,4
