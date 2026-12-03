@@ -28,7 +28,8 @@ ID_COL = "Sno"
 STATUS_COL = "Status"
 TYPE_COL = "Issue or Request"
 DONE_STATUSES = {"Done"}            # add "Moved to Live" here if you count it as done
-SHEET_URL = os.environ.get("SHEET_CSV_URL")   # GitHub secret / env var
+_raw = os.environ.get("SHEET_CSV_URL", "").split()
+SHEET_URL = _raw[0] if _raw else None   # ignores stray spaces and line breaks   # GitHub secret / env var
 SHEET_PATH = os.environ.get("SHEET_CSV_PATH")  # optional: local CSV file for testing
 # -----------------------------------------------------------
 
