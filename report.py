@@ -20,6 +20,7 @@ import requests
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.patches import Rectangle  # noqa: E402
 
 # ---------- settings (edit if your sheet changes) ----------
 TITLE = "Siti Cable"
@@ -28,8 +29,7 @@ ID_COL = "Sno"
 STATUS_COL = "Status"
 TYPE_COL = "Issue or Request"
 DONE_STATUSES = {"Done"}            # add "Moved to Live" here if you count it as done
-_raw = os.environ.get("SHEET_CSV_URL", "").split()
-SHEET_URL = _raw[0] if _raw else None   # ignores stray spaces and line breaks   # GitHub secret / env var
+SHEET_URL = os.environ.get("SHEET_CSV_URL")   # GitHub secret / env var
 SHEET_PATH = os.environ.get("SHEET_CSV_PATH")  # optional: local CSV file for testing
 # -----------------------------------------------------------
 
@@ -124,7 +124,7 @@ def make_image(t: pd.DataFrame, path: Path):
     rows.append(["Total", issue_total, req_total])
     rows.append(["Grand Total", "", grand])
     n = len(rows)
-    fig, ax = plt.subplots(figsize=(6.4, 0.42 * (n + 2)), dpi=200)
+    fig, ax = plt.subplots(figsize=(6.4, 0.36 * (n + 2)), dpi=200)
     ax.axis("off")
     ax.set_title(f"{TITLE} Consolidated Status Report \u2013 Issues vs Requests as of {today_label}",
                  fontsize=9, fontweight="bold", color="white",
@@ -142,6 +142,17 @@ def make_image(t: pd.DataFrame, path: Path):
             cell.set_facecolor("#1f5fbf"); cell.set_text_props(color="white", weight="bold")
         elif r % 2 == 0:
             cell.set_facecolor("#f3f6fc")
+    # Grand Total row: one merged, centred cell across the Issue + Request columns
+    fig.canvas.draw()
+    a, b = tbl[n, 1], tbl[n, 2]
+    a.get_text().set_text("")
+    b.get_text().set_text("")
+    x0, y0 = a.get_x(), a.get_y()
+    w, h = a.get_width() + b.get_width(), a.get_height()
+    ax.add_patch(Rectangle((x0, y0), w, h, transform=ax.transAxes, facecolor="#1f5fbf",
+                           edgecolor="#222", linewidth=1, zorder=10))
+    ax.text(x0 + w / 2, y0 + h / 2, str(grand), transform=ax.transAxes, ha="center",
+            va="center", fontsize=9, fontweight="bold", color="white", zorder=11)
     fig.savefig(path, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
@@ -223,7 +234,7 @@ tfoot td{font-weight:700;border-bottom:0}
   <div class="card"><h2>Open vs done over time</h2><canvas id="c2" height="260"></canvas></div>
 </div>
 <div class="grid">
-  <div class="card wrap"><h2>Status table</h2><table id="tb"></table></div>
+  <div class="card wrap"><h2 id="tt"></h2><table id="tb"></table></div>
   <div class="card chg" id="ch"></div>
 </div>
 </main>
@@ -232,6 +243,7 @@ tfoot td{font-weight:700;border-bottom:0}
 const D=/*DATA*/;
 const $=id=>document.getElementById(id);
 $("t").textContent=D.title+" status dashboard";
+$("tt").textContent=D.title+" Consolidated Status Report \u2013 Issues vs Requests as of "+D.date;
 $("s").textContent="Data as of "+D.date+" (updated "+D.updated+")";
 const pct=D.total?Math.round(100*D.done/D.total):0;
 $("k").innerHTML=[["Total",D.total],["Done",D.done+" ("+pct+"%)"],["Open",D.open],["Issues",D.issues],["Requests",D.requests]]
