@@ -1,0 +1,42 @@
+name: Daily status report
+
+on:
+  schedule:
+    - cron: "0 4 * * 1-6"   # 04:00 UTC = 09:30 IST, Monday to Saturday
+  workflow_dispatch: {}      # lets you run it manually from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Generate report
+        env:
+          SHEET_CSV_URL: ${{ secrets.SHEET_CSV_URL }}
+          DASHBOARD_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python report.py
+      - name: Save outputs as a downloadable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: whatsapp-post
+          path: out/
+      - name: Commit dashboard and history
+        run: |
+          git config user.name "report-bot"
+          git config user.email "report-bot@users.noreply.github.com"
+          git add docs data
+          git diff --staged --quiet || git commit -m "Report for $(date -u +%F)"
+          git push
+
