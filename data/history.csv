@@ -12,11 +12,11 @@ date,status,issue,request
 2026-12-03,Reopened,0,4
 2026-12-04,CC Pending,0,3
 2026-12-04,Client Pending,1,4
-2026-12-04,Dev Pending,6,44
+2026-12-04,Dev Pending,6,43
 2026-12-04,Done,160,210
 2026-12-04,Moved to Live,1,2
 2026-12-04,Moved to QA,0,1
-2026-12-04,Moved to UAT,2,2
+2026-12-04,Moved to UAT,2,3
 2026-12-04,Need discussion,0,7
 2026-12-04,QA Done,0,1
 2026-12-04,QA Pending,0,3
