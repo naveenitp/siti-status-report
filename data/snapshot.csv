@@ -1,6 +1,6 @@
 Sno,Status,Issue or Request
 7,Done,Request
-6,Dev Pending,Request
+6,Done,Request
 82,Done,Request
 259,Done,Request
 1,Done,Request
@@ -53,28 +53,44 @@ Sno,Status,Issue or Request
 51,Done,Request
 52,Done,Issue
 120,Dev Pending,Request
+139,Client Pending,Request
+223,CC Pending,Request
+331,Client Pending,Issue
+370,Need discussion,Request
 371,Dev Pending,Request
 391,Dev Pending,Request
+392,Client Pending,Request
+393,Client Pending,Request
 394,Dev Pending,Request
+396,Need discussion,Request
 398,Reopened,Request
 419,Done,Request
+423,QA Done,Request
 424,Dev Pending,Request
 425,Done,Request
 426,Dev Pending,Request
 427,Dev Pending,Request
 428,Dev Pending,Request
+436,CC Pending,Request
 433,Dev Pending,Request
+434,QA Pending,Request
+436,QA Pending,Request
+437,CC Pending,Request
+438,QA Pending,Request
 444,Done,Request
 445,Dev Pending,Request
 447,Dev Pending,Request
 449,Done,Request
 451,Dev Pending,Request
 452,Dev Pending,Request
+458,Moved to UAT,Request
 463,Dev Pending,Request
 465,Done,Request
 466,Dev Pending,Issue
 467,Dev Pending,Issue
 468,Done,Issue
+469,Moved to UAT,Issue
+474,Need discussion,Request
 479,Dev Pending,Issue
 480,Dev Pending,Issue
 482,Done,Request
@@ -89,11 +105,18 @@ Sno,Status,Issue or Request
 502,Dev Pending,Request
 503,Done,Request
 504,Done,Request
+520,Need discussion,Request
+521,Need discussion,Request
 522,Done,Request
+523,Moved to UAT,Request
+525,Need discussion,Request
 526,Done,Request
 527,Dev Pending,Request
 529,Done,Request
+530,Client Pending,Request
+531,Need discussion,Request
 532,Dev Pending,Request
+535,Need discussion,Request
 537,Done,Request
 538,Dev Pending,Request
 539,Dev Pending,Request
@@ -104,3 +127,4 @@ Sno,Status,Issue or Request
 544,Done,Request
 545,Moved to QA,Request
 546,Done,Request
+547,Moved to UAT,Issue

@@ -122,3 +122,13 @@ date,status,issue,request
 2026-12-21,Done,16,56
 2026-12-21,Moved to QA,0,2
 2026-12-21,Reopened,0,1
+2026-12-22,CC Pending,0,3
+2026-12-22,Client Pending,1,4
+2026-12-22,Dev Pending,5,24
+2026-12-22,Done,16,57
+2026-12-22,Moved to QA,0,2
+2026-12-22,Moved to UAT,2,2
+2026-12-22,Need discussion,0,8
+2026-12-22,QA Done,0,1
+2026-12-22,QA Pending,0,3
+2026-12-22,Reopened,0,1
