@@ -102,7 +102,7 @@ Sno,Status,Issue or Request
 492,Dev Pending,Request
 497,Done,Request
 500,Dev Pending,Request
-502,Dev Pending,Request
+502,Moved to QA,Request
 503,Done,Request
 504,Done,Request
 520,Need discussion,Request
@@ -115,7 +115,7 @@ Sno,Status,Issue or Request
 529,Done,Request
 530,Client Pending,Request
 531,Need discussion,Request
-532,Dev Pending,Request
+532,Moved UAT,Request
 535,Need discussion,Request
 537,Done,Request
 538,Dev Pending,Request
