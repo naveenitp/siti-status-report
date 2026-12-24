@@ -143,3 +143,14 @@ date,status,issue,request
 2026-12-23,QA Done,0,1
 2026-12-23,QA Pending,0,3
 2026-12-23,Reopened,0,1
+2026-12-24,CC Pending,0,3
+2026-12-24,Client Pending,1,4
+2026-12-24,Dev Pending,5,22
+2026-12-24,Done,16,57
+2026-12-24,Moved to QA,0,3
+2026-12-24,Moved to UAT,2,2
+2026-12-24,Moved UAT,0,1
+2026-12-24,Need discussion,0,8
+2026-12-24,QA Done,0,1
+2026-12-24,QA Pending,0,3
+2026-12-24,Reopened,0,1
