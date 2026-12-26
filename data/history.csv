@@ -165,3 +165,14 @@ date,status,issue,request
 2026-12-25,QA Done,0,1
 2026-12-25,QA Pending,0,3
 2026-12-25,Reopened,0,1
+2026-12-26,CC Pending,0,3
+2026-12-26,Client Pending,1,4
+2026-12-26,Dev Pending,5,22
+2026-12-26,Done,16,57
+2026-12-26,Moved to QA,0,3
+2026-12-26,Moved to UAT,2,2
+2026-12-26,Moved UAT,0,1
+2026-12-26,Need discussion,0,8
+2026-12-26,QA Done,0,1
+2026-12-26,QA Pending,0,3
+2026-12-26,Reopened,0,1
